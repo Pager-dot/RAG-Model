@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  rag-app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_API_KEY=${OLLAMA_API_KEY}
+    volumes:
+      - ./Backend-new/chroma_db:/app/Backend-new/chroma_db
+      - ./Backend-new/pdf:/app/Backend-new/pdf
+    container_name: multimodal-rag-chatbot
+
+    # ✅ Install Ollama, pull model, then start FastAPI app
+    command: bash -c "
+      if ! command -v ollama >/dev/null 2>&1; then
+        echo '⬇️ Installing Ollama...';
+        curl -fsSL https://ollama.com/install.sh | sh;
+      else
+        echo '✅ Ollama already installed.';
+      fi && \
+      ollama pull qwen3-vl:235b-cloud && \
+      uvicorn main:app --host 0.0.0.0 --port 8000"

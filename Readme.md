@@ -112,10 +112,19 @@ The application is split into two main processes: Ingestion and Chat.
         ```
     3. Install the required Python packages. (A `requirements.txt` is not provided, but you can install the main dependencies manually):
         ```shell 
-        pip install "fastapi[all]" uvicorn langchain langchain-ollama langchain-huggingface langchain-chroma chromadb sentence-transformers torch python-dotenv "marker-pdf-converter[torch]" speechrecognition pydub sounddevice
+        pip install "fastapi[all]" uvicorn ollama langchain langchain-ollama langchain-community langchain-huggingface langchain-chroma chromadb sentence-transformers torch python-dotenv "marker-pdf[full]" speechrecognition pydub unstructured markdown sounddevice
         ```
-        Note: `marker-pdf-converter` requires `torch`. Ensure you have the correct PyTorch version for your hardware (CPU or CUDA).
 
+        for Windows
+        ```shell
+        pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+
+        ```
+
+        for Linux
+        ```shell
+        pip3 install torch torchvision
+        ```
     4. Create a `.env` file in the `Backend-new/` directory:
         ```shell
         touch .env
